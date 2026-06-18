@@ -76,6 +76,7 @@ if ( ! function_exists( '_tw_setup' ) ) :
 		 * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
 		 */
 		add_theme_support( 'post-thumbnails' );
+		add_image_size( 'vgs-product-card', 640, 480, true );
 
 		// This theme uses wp_nav_menu() in two locations.
 		register_nav_menus(
@@ -224,3 +225,9 @@ require get_template_directory() . '/inc/template-functions.php';
  * Custom post types for this theme.
  */
 require get_template_directory() . '/inc/cpt-productos.php';
+
+/**
+ * Home page customizer and helpers.
+ */
+require get_template_directory() . '/inc/home-customizer.php';
+require get_template_directory() . '/inc/template-home.php';

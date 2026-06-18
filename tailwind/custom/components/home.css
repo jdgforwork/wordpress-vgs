@@ -1,0 +1,11 @@
+/**
+ * Home page and navigation component styles.
+ */
+
+.vgs-primary-menu a {
+	@apply text-sm font-medium text-foreground transition hover:text-primary;
+}
+
+.vgs-hero-slider__dot.is-active {
+	@apply bg-white;
+}

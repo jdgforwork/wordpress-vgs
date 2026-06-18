@@ -23,7 +23,7 @@
 
 <?php wp_body_open(); ?>
 
-<div id="page">
+<div id="page" class="flex min-h-screen flex-col">
 	<a href="#content" class="sr-only"><?php esc_html_e( 'Skip to content', '_tw' ); ?></a>
 
 	<?php get_template_part( 'template-parts/layout/header', 'content' ); ?>

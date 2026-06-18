@@ -9,39 +9,53 @@
 
 ?>
 
-<header id="masthead">
+<header id="masthead" class="border-b border-neutral-200 bg-white">
+	<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+		<div class="site-branding">
+			<?php if ( is_front_page() ) : ?>
+				<h1 class="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" class="hover:text-primary">
+						<?php bloginfo( 'name' ); ?>
+					</a>
+				</h1>
+			<?php else : ?>
+				<p class="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" class="hover:text-primary">
+						<?php bloginfo( 'name' ); ?>
+					</a>
+				</p>
+			<?php endif; ?>
 
-	<div>
-		<?php
-		if ( is_front_page() ) :
-			?>
-			<h1><?php bloginfo( 'name' ); ?></h1>
 			<?php
-		else :
-			?>
-			<p><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
-			<?php
-		endif;
+			$_tw_description = get_bloginfo( 'description', 'display' );
+			if ( $_tw_description || is_customize_preview() ) :
+				?>
+				<p class="mt-1 text-sm text-neutral-500"><?php echo $_tw_description; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+			<?php endif; ?>
+		</div>
 
-		$_tw_description = get_bloginfo( 'description', 'display' );
-		if ( $_tw_description || is_customize_preview() ) :
+		<nav id="site-navigation" class="site-navigation" aria-label="<?php esc_attr_e( 'Main Navigation', '_tw' ); ?>">
+			<button
+				type="button"
+				class="vgs-nav-toggle inline-flex items-center rounded-md border border-neutral-300 px-3 py-2 text-sm font-medium text-foreground lg:hidden"
+				aria-controls="primary-menu"
+				aria-expanded="false"
+			>
+				<?php esc_html_e( 'Menú', '_tw' ); ?>
+			</button>
+
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'menu-1',
+					'menu_id'        => 'primary-menu',
+					'menu_class'     => 'vgs-primary-menu hidden flex-col gap-2 lg:flex lg:flex-row lg:items-center lg:gap-6',
+					'container'      => false,
+					'fallback_cb'    => false,
+					'depth'          => 1,
+				)
+			);
 			?>
-			<p><?php echo $_tw_description; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
-		<?php endif; ?>
+		</nav>
 	</div>
-
-	<nav id="site-navigation" aria-label="<?php esc_attr_e( 'Main Navigation', '_tw' ); ?>">
-		<button aria-controls="primary-menu" aria-expanded="false"><?php esc_html_e( 'Primary Menu', '_tw' ); ?></button>
-
-		<?php
-		wp_nav_menu(
-			array(
-				'theme_location' => 'menu-1',
-				'menu_id'        => 'primary-menu',
-				'items_wrap'     => '<ul id="%1$s" class="%2$s" aria-label="submenu">%3$s</ul>',
-			)
-		);
-		?>
-	</nav><!-- #site-navigation -->
-
-</header><!-- #masthead -->
+</header>
